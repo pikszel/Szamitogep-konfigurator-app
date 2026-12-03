@@ -49,6 +49,38 @@ const cases = [
   { name: "Üveg", price: 180000, image: "src/assets/haz_uveg.jpg" }
 ];
 
+// tápegységek:
+const powersupplies = [
+  { name: "750W", price: 19000, image: "src/assets/tap_700w.jpg" },
+  { name: "850W", price: 21000, image: "src/assets/tap_850w.jpg" },
+  { name: "1000W", price: 39000, image: "src/assets/tap_1000w.jpg" },
+  { name: "1200W", price: 62000, image: "src/assets/tap_1200w.jpg" }
+];
+
+// monitorok:
+const displays = [
+  { name: '22"', price: 30000, image: "src/assets/monitor_22_col.jpg" },
+  { name: '24"', price: 44000, image: "src/assets/monitor_24_col.jpg" },
+  { name: '27"', price: 51000, image: "src/assets/monitor_27_col.jpg" },
+  { name: '32"', price: 76000, image: "src/assets/monitor_32_col.jpg" }
+];
+
+// billentyűzetek:
+const keyboards = [
+  { name: "Fehér", price: 3000, image: "src/assets/billentyuzet_feher.jpg" },
+  { name: "Fekete", price: 3300, image: "src/assets/billentyuzet_fekete.jpg" },
+  { name: "Színes", price: 5100, image: "src/assets/billentyuzet_szines.jpg" },
+  { name: "Retró", price: 8200, image: "src/assets/billentyuzet_retro.jpg" }
+];
+
+// egerek:
+const mice = [
+  { name: "Fehér", price: 6000, image: "src/assets/eger_feher.jpg" },
+  { name: "Fekete", price: 7500, image: "src/assets/eger_fekete.jpg" },
+  { name: "Zöld", price: 3000, image: "src/assets/eger_zold.jpg" },
+  { name: "Piros", price: 8000, image: "src/assets/eger_piros.jpg" }
+];
+
 const ComponentSelector = ({ name, options, selectedOption, onSelect }) => {
   return (
     <div className="mb-5">
@@ -119,7 +151,11 @@ export const App = () => {
   const [gpu, setGpu] = useState(null);
   const [mboard, setMboard] = useState(null);
   const [storage, setStorage] = useState(null);
-  const [haz, setHaz] = useState(null);
+  const [ccase, setCcase] = useState(null);
+  const [powersupp, setPowersupp] = useState(null);
+  const [display, setDisplay] = useState(null);
+  const [keyboard, setKeyboard] = useState(null);
+  const [mouse, setMouse] = useState(null);
 
   const selectedItems = [
     { label: "Processzor", item: processor },
@@ -127,7 +163,11 @@ export const App = () => {
     { label: "Memória", item: memory },
     { label: "Alaplap", item: mboard },
     { label: "Háttértár", item: storage },
-    { label: "Ház", item: haz },
+    { label: "Ház", item: ccase },
+    { label: "Tápegység", item: powersupp },
+    { label: "Monitor", item: display },
+    { label: "Billentyűzet", item: keyboard },
+    { label: "Egér", item: mouse },
   ];
 
   const totalPrice = selectedItems.reduce(
@@ -141,7 +181,11 @@ export const App = () => {
     setMemory(null);
     setMboard(null);
     setStorage(null);
-    setHaz(null);
+    setCcase(null);
+    setPowersupp(null);
+    setDisplay(null);
+    setKeyboard(null);
+    setMouse(null);
   };
 
   return (
@@ -186,8 +230,32 @@ export const App = () => {
           <ComponentSelector
             name="Házak"
             options={cases}
-            selectedOption={haz}
-            onSelect={setHaz}
+            selectedOption={ccase}
+            onSelect={setCcase}
+          />
+          <ComponentSelector
+            name="Tápegységek"
+            options={powersupplies}
+            selectedOption={powersupp}
+            onSelect={setPowersupp}
+          />
+          <ComponentSelector
+            name="Monitorok"
+            options={displays}
+            selectedOption={display}
+            onSelect={setDisplay}
+          />
+          <ComponentSelector
+            name="Billentyűzetek"
+            options={keyboards}
+            selectedOption={keyboard}
+            onSelect={setKeyboard}
+          />
+          <ComponentSelector
+            name="Egerek"
+            options={mice}
+            selectedOption={mouse}
+            onSelect={setMouse}
           />
         </div>
 
