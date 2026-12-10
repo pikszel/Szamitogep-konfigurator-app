@@ -186,6 +186,8 @@ export const App = () => {
     setDisplay(null);
     setKeyboard(null);
     setMouse(null);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
